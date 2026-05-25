@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riwayat Hidup - Muhammad Falah Rizqullah</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --navy:   #0f1f3d;
+      --gold:   #c9a84c;
+      --cream:  #faf7f2;
+      --dark:   #1a1a2e;
+      --light:  #f8f5ef;
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background-color: var(--navy) !important;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold) !important;
+      letter-spacing: 1px;
+    }
+
+    .navbar-nav .nav-link {
+      color: #ccc !important;
+      font-weight: 500;
+      letter-spacing: .5px;
+      padding: 0.4rem 1rem !important;
+      transition: color .3s;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--gold) !important;
+    }
+
+    /* ── HERO / JUMBOTRON ── */
+    #beranda {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(15,31,61,.72), rgba(15,31,61,.72)),
+        url('https://images.unsplash.com/photo-1456324504439-367cee3b3c32?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1rem;
+    }
+
+    .hero-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+      max-width: 800px;
+      text-shadow: 0 4px 24px rgba(0,0,0,.4);
+    }
+
+    .hero-quote span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,.85);
+      font-size: 1.15rem;
+      margin: 1.5rem 0 2.5rem;
+      letter-spacing: .5px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .75rem 2.5rem;
+      border-radius: 50px;
+      border: none;
+      letter-spacing: .5px;
+      transition: transform .25s, box-shadow .25s;
+      text-decoration: none;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(201,168,76,.45);
+      color: var(--navy);
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-size: 2.4rem;
+      color: var(--navy);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      height: 4px;
+      width: 60px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    /* ── BIODATA ── */
+    #biodata {
+      background: var(--cream);
+      padding: 6rem 0;
+    }
+
+    .biodata-table td:first-child {
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      padding-right: 1rem;
+      padding-bottom: .6rem;
+    }
+
+    .biodata-table td:last-child {
+      color: #555;
+      padding-bottom: .6rem;
+    }
+
+    .photo-frame {
+      border: 6px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(15,31,61,.15);
+      max-width: 320px;
+      margin: auto;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── PENDIDIKAN ── */
+    #pendidikan {
+      background: var(--navy);
+      color: #fff;
+      padding: 6rem 0;
+    }
+
+    #pendidikan .section-title { color: #fff; }
+
+    .edu-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      height: 100%;
+      transition: transform .3s, background .3s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-6px);
+      background: rgba(201,168,76,.12);
+    }
+
+    .edu-icon {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-card h5 { color: var(--gold); font-size: 1.1rem; letter-spacing: .5px; }
+    .edu-card p  { color: rgba(255,255,255,.75); font-size: .95rem; margin-bottom: .3rem; }
+
+    /* ── KEAHLIAN ── */
+    #keahlian {
+      background: var(--light);
+      padding: 6rem 0;
+    }
+
+    .skill-group h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-item { margin-bottom: 1.1rem; }
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      margin-bottom: .35rem;
+      font-size: .95rem;
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 50px;
+      background: #e0d8cc;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, var(--gold), #e8c96c);
+      border-radius: 50px;
+    }
+
+    /* ── PEKERJAAN ── */
+    #pekerjaan {
+      background: var(--cream);
+      padding: 6rem 0;
+    }
+
+    .job-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(15,31,61,.08);
+      transition: transform .3s, box-shadow .3s;
+      height: 100%;
+    }
+
+    .job-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(15,31,61,.15);
+    }
+
+    .job-card .card-img-top {
+      height: 180px;
+      object-fit: cover;
+      filter: saturate(.9);
+    }
+
+    .job-card .card-body { padding: 1.5rem; }
+    .job-card .card-title { font-size: 1.1rem; color: var(--navy); }
+    .job-card .card-text  { font-size: .9rem; color: #666; }
+
+    .badge-gold {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: .75rem;
+      border-radius: 50px;
+      padding: .35rem .9rem;
+    }
+
+    /* ── KONTAK ── */
+    #kontak {
+      background: var(--navy);
+      padding: 6rem 0;
+      color: #fff;
+    }
+
+    #kontak .section-title { color: #fff; }
+
+    #kontak .form-control,
+    #kontak .form-select {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff;
+      border-radius: 10px;
+      padding: .75rem 1rem;
+    }
+
+    #kontak .form-control::placeholder { color: rgba(255,255,255,.4); }
+    #kontak .form-control:focus {
+      background: rgba(255,255,255,.12);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,.2);
+      color: #fff;
+    }
+
+    #kontak label { color: rgba(255,255,255,.75); font-weight: 500; margin-bottom: .4rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .875rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── FADE-IN ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#beranda">
+      <i class="fa-solid fa-feather-pointed me-2"></i>Muhammad Falah Rizqullah
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#biodata">Biodata</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pendidikan">Pendidikan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#keahlian">Keahlian</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pekerjaan">Pekerjaan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     BERANDA (JUMBOTRON)
+══════════════════════════════════════ -->
+<section id="beranda">
+  <div>
+    <p class="hero-quote fade-up visible">
+      "Kesuksesan bukan tentang<br/><span>seberapa jauh kamu melangkah,</span><br/>tapi seberapa berani kamu memulai."
+    </p>
+    <p class="hero-sub mt-4">Untuk lebih mengenal saya</p>
+    <a href="#pendidikan" class="btn-gold">
+      <i class="fa-solid fa-graduation-cap me-2"></i>Daftar Pendidikan
+    </a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     BIODATA
+══════════════════════════════════════ -->
+<section id="biodata" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Kolom 1: Daftar Biodata -->
+      <div class="col-lg-6 fade-up">
+        <h2 class="section-title mb-4">Biodata Diri</h2>
+        <table class="biodata-table mt-3">
+          <tr>
+            <td><i class="fa-solid fa-user me-2 text-warning"></i>Nama Lengkap</td>
+            <td>: Muhammad Falah Rizqullah</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-venus-mars me-2 text-warning"></i>Jenis Kelamin</td>
+            <td>: Laki-laki</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-cake-candles me-2 text-warning"></i>Tempat, Tgl Lahir</td>
+            <td>: Tangerang, 19 Juni 2003</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-flag me-2 text-warning"></i>Kewarganegaraan</td>
+            <td>: Indonesia</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-church me-2 text-warning"></i>Agama</td>
+            <td>: Islam</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-ring me-2 text-warning"></i>Status</td>
+            <td>: Belum Menikah</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-location-dot me-2 text-warning"></i>Alamat</td>
+            <td>: Villa Bintaro Indah, Tangerang Selatan</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-phone me-2 text-warning"></i>Telepon</td>
+            <td>: +62 857-7503-3499</td>
+          </tr>
+          <tr>
+            <td><i class="fa-solid fa-envelope me-2 text-warning"></i>Email</td>
+            <td>: mfalahr2003@email.com</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Kolom 2: Foto Profil -->
+      <div class="col-lg-6 text-center fade-up">
+        <div class="photo-frame">
+          <img src="fotofalah.png"/>
+        </div>
+        <p class="mt-3 text-muted fst-italic">Muhammad Falah Rizqullah — Leader Digital Marketing</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     DAFTAR PENDIDIKAN
+══════════════════════════════════════ -->
+<section id="pendidikan" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <h2 class="section-title">Daftar Pendidikan</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- SMP -->
+      <div class="col-md-4 fade-up">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fa-solid fa-school"></i></div>
+          <h5>Sekolah Menengah Pertama</h5>
+          <p class="fw-semibold text-white">SMP Negeri 6 Tangerang Selatan</p>
+          <p>2015 – 2018</p>
+          <p class="fst-italic text-warning">Ekskul: Futsal</p>
+        </div>
+      </div>
+
+      <!-- SMA -->
+      <div class="col-md-4 fade-up">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fa-solid fa-building-columns"></i></div>
+          <h5>Sekolah Menengah Kejuruan</h5>
+          <p class="fw-semibold text-white">SMK Prima Unggul Tangerang</p>
+          <p>2018 – 2021</p>
+          <p>Jurusan Teknik Komputer dan Jaringan</p>
+          <p class="fst-italic text-warning">Ekskul: Futsal</p>
+        </div>
+      </div>
+
+      <!-- Perguruan Tinggi -->
+      <div class="col-md-4 fade-up">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h5>Perguruan Tinggi</h5>
+          <p class="fw-semibold text-white">Institut Teknologi Tangerang Selatan</p>
+          <p>2025 – Sekarang</p>
+          <p>S1 Sistem Informasi</p>
+          <p class="fst-italic text-warning">-</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     KEAHLIAN
+══════════════════════════════════════ -->
+<section id="keahlian" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <h2 class="section-title">Keahlian</h2>
+    </div>
+
+    <div class="row g-5">
+
+      <!-- Kolom Programming -->
+      <div class="col-lg-6 skill-group fade-up">
+        <h5><i class="fa-solid fa-code me-2 text-warning"></i>Programming</h5>
+
+        <div class="skill-item">
+          <div class="skill-label"><span>HTML / CSS</span><span>95%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>JavaScript / React</span><span>88%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>PHP / Laravel</span><span>80%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Python</span><span>75%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>MySQL / PostgreSQL</span><span>82%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:82%"></div></div>
+        </div>
+      </div>
+
+      <!-- Kolom Desain -->
+      <div class="col-lg-6 skill-group fade-up">
+        <h5><i class="fa-solid fa-palette me-2 text-warning"></i>Digital Marketing</h5>
+
+        <div class="skill-item">
+          <div class="skill-label"><span>Data Analytics</span><span>90%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Paid Advertising (SEM & Social Media Ads)</span><span>95%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Search Engine Optimization (SEO)</span><span>90%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Content Marketing</span><span>90%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Copywriting</span><span>90%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PEKERJAAN
+══════════════════════════════════════ -->
+<section id="pekerjaan" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <h2 class="section-title">Pengalaman Pekerjaan</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-lg-3 col-md-6 fade-up">
+        <div class="card job-card">
+          <img src="gojek.jpg" class="card-img-top" alt="PT Teknologi Maju"/>
+          <div class="card-body">
+            <span class="badge-gold mb-2 d-inline-block">2017 – 2020</span>
+            <h5 class="card-title mt-2">Driver Ojek Online</h5>
+            <h6 class="text-muted" style="font-size:.85rem">PT GoTo Gojek Tokopedia Tb</h6>
+            <p class="card-text mt-2">Menjalankan layanan transportasi online, pengiriman barang, serta pesan-antar makanan melalui aplikasi dengan aman dan tepat waktu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-3 col-md-6 fade-up">
+        <div class="card job-card">
+          <img src="stup_roti_konyel.jpg" class="card-img-top" alt="Startup Digital"/>
+          <div class="card-body">
+            <span class="badge-gold mb-2 d-inline-block">2019 – 2023</span>
+            <h5 class="card-title mt-2">Founder</h5>
+            <h6 class="text-muted" style="font-size:.85rem">Stup Roti Konyel</h6>
+            <p class="card-text mt-2">Menjalankan semua dari produksi sampai ketangan konsumen</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-3 col-md-6 fade-up">
+        <div class="card job-card">
+          <img src="ecommerce.jpg" class="card-img-top" alt="Konsultan IT"/>
+          <div class="card-body">
+            <span class="badge-gold mb-2 d-inline-block">2022 – 2023</span>
+            <h5 class="card-title mt-2">E-Commerce Specialist</h5>
+            <h6 class="text-muted" style="font-size:.85rem">CV Maghfirah Pustaka</h6>
+            <p class="card-text mt-2">Mengelola semua E-Commerce</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-lg-3 col-md-6 fade-up">
+        <div class="card job-card">
+          <img src="leader.jpg" class="card-img-top" alt="Freelance"/>
+          <div class="card-body">
+            <span class="badge-gold mb-2 d-inline-block">2023 – Sekarang</span>
+            <h5 class="card-title mt-2">Leader Digital Marketing</h5>
+            <h6 class="text-muted" style="font-size:.85rem">PT Quantum King Sulaiman</h6>
+            <p class="card-text mt-2">Memimpin 15 Orang dalam tim, merancang strategi penjualan & branding</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     KONTAK
+══════════════════════════════════════ -->
+<section id="kontak" class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 fade-up">
+        <div class="text-center mb-5">
+          <h2 class="section-title">Kontak Kami</h2>
+          <p class="mt-3 text-white-50">Ada pertanyaan atau ingin berkolaborasi? Kirim pesan ke saya!</p>
+        </div>
+
+        <form>
+          <div class="mb-3">
+            <label for="nama"><i class="fa-solid fa-user me-2"></i>Nama</label>
+            <input type="text" class="form-control" id="nama" placeholder="Masukkan nama Anda"/>
+          </div>
+          <div class="mb-3">
+            <label for="email"><i class="fa-solid fa-envelope me-2"></i>Email</label>
+            <input type="email" class="form-control" id="email" placeholder="Masukkan email Anda"/>
+          </div>
+          <div class="mb-3">
+            <label for="telp"><i class="fa-solid fa-phone me-2"></i>Telepon</label>
+            <input type="tel" class="form-control" id="telp" placeholder="Masukkan nomor telepon Anda"/>
+          </div>
+          <div class="mb-4">
+            <label for="pesan"><i class="fa-solid fa-message me-2"></i>Pesan</label>
+            <textarea class="form-control" id="pesan" rows="5" placeholder="Tulis pesan Anda di sini..."></textarea>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn-gold px-5 py-3" style="font-size:1rem;">
+              <i class="fa-solid fa-paper-plane me-2"></i>Kirim Pesan
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <p class="mb-0">© 2026 <span>Muhammad Falah Rizqullah</span> — Dibuat dengan <i class="fa-solid fa-heart text-danger"></i> menggunakan Bootstrap</p>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scroll Fade-in Animation -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
